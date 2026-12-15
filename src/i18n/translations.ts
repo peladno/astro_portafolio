@@ -195,7 +195,7 @@ export const translations = {
         descriptionJa:
           'SQLiteによるローカル永続化とFirebase認証を組み込んだ、クロスプラットフォーム在庫管理アプリ（React Native / Expo / Redux）。',
         skills: ['React Native', 'Redux', 'Expo', 'SQLite', 'Firebase'],
-        img: '/images/projects/inventoryapp.png',
+        img: '/images/projects/inventoryapp.webp',
         github: 'https://github.com/peladno/inventory-reactNativeApp',
       },
       {
@@ -204,11 +204,11 @@ export const translations = {
         nameEn: 'E-Commerce (E-Shop)',
         nameJa: 'ECプラットフォーム (E-Shop)',
         descriptionEn:
-          'Full-stack e-commerce web application with product catalog, cart workflows, and REST API backend built with Express and MongoDB.',
+          'Full-stack e-commerce web application with product catalog, cart workflows, and REST API backend built with Express and Supabase.',
         descriptionJa:
-          '商品カタログからカート機能、ExpressとMongoDBによるREST APIバックエンドまで一貫して構築したフルスタックECプラットフォーム。',
-        skills: ['React', 'Node.js', 'MongoDB', 'Material UI', 'Express'],
-        img: '/images/projects/Eshop.png',
+          '商品カタログからカート機能、ExpressとSupaBaseによるREST APIバックエンドまで一貫して構築したフルスタックECプラットフォーム。',
+        skills: ['React', 'Node.js', 'Supabase', 'Tailwind', 'Express'],
+        img: '/images/projects/eshop.webp',
         web: 'https://eshop-project-29f5e.web.app/',
         github: 'https://github.com/peladno/eshop-project',
       },
@@ -236,7 +236,7 @@ export const translations = {
         descriptionJa:
           'ジュニア開発者と就職機会を繋ぐプラットフォーム開発。Docker環境とScrumアジャイル開発によるフロントエンド設計を担当。',
         skills: ['React', 'Docker', 'Scrum / Jira', 'Git'],
-        img: '/images/projects/devsafio.png',
+        img: '/images/projects/devsafio.webp',
         github: 'https://github.com/dlab-team/c6-frontend',
       },
       {
@@ -245,7 +245,8 @@ export const translations = {
         nameEn: '42 python modules',
         nameJa: '42 Pythonモジュール',
         descriptionEn: 'Python projects for 42 Tokyo school',
-        descriptionJa: '42 Tokyoのカリキュラム課題として開発したPythonプロジェクト。',
+        descriptionJa:
+          '42 Tokyoのカリキュラム課題として開発したPythonプロジェクト。',
         skills: ['Python'],
         img: '/images/projects/python_modules.webp',
         github: 'https://github.com/dlab-team/c6-frontend',
@@ -273,7 +274,7 @@ export const translations = {
         descriptionJa:
           '42 Tokyoのカリキュラム課題として開発した、Python製の迷路生成・探索・可視化アプリ。設定ファイルを読み込んで2D迷路を生成し、幅優先探索（BFS）でスタートからゴールまでの最短ルートを算出。迷路データは16進数の壁ビットマスク形式で保存し、ターミナル上に直感的なASCIIアートで迷路を描画します。',
         skills: ['Python', 'Pytest', 'Poetry'],
-        img: '/images/projects/a-maze-ing.png',
+        img: '/images/projects/a-maze-ing.webp',
         github: 'https://github.com/peladno/a-maze-ing',
       },
     ] as ProjectData[],

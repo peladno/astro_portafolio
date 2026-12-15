@@ -44,7 +44,7 @@ astro_portafolio/
 ├── public/
 │   ├── images/
 │   │   ├── projects/          # Optimized WebP project previews
-│   │   └── profile.jpg        # Profile portrait
+│   │   └── profile.webp       # Profile portrait
 │   └── JavierCurriculum.pdf   # Public redacted resume
 ├── src/
 │   ├── components/
