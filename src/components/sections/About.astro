@@ -1,0 +1,111 @@
+---
+import { siteConfig } from '../../config/site';
+import { translations } from '../../i18n/translations';
+import BilingualText from '../ui/BilingualText.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import AboutCard from '../about/AboutCard.astro';
+
+const { about } = translations;
+
+const resumeButtons = [
+  {
+    href: siteConfig.resumes.en,
+    label: about.downloadCV.en,
+    langClass: 'lang-en',
+  },
+  {
+    href: siteConfig.resumes.ja,
+    label: about.downloadCV.ja,
+    langClass: 'lang-ja',
+  },
+];
+---
+
+<section
+  class='max-w-4xl mx-auto py-24 border-t border-[#8c8484]/10 dark:border-white/10 transition-colors duration-300 scroll-mt-24'
+  id='about'
+  tabindex='-1'
+>
+  <div class='grid grid-cols-1 md:grid-cols-12 gap-12'>
+    <div class='md:col-span-4'>
+      <SectionHeader num={about.sectionNum} title={about.sectionTitle} />
+    </div>
+
+    <div class='md:col-span-8 space-y-12'>
+      <p
+        class='text-xl md:text-2xl font-light leading-relaxed text-[#2d2a2a] dark:text-[#f3eded] transition-colors duration-300'
+      >
+        {
+          (['en', 'ja'] as const).map((locale) => {
+            const copy = about.intro[locale];
+            const separator = locale === 'ja' ? '、' : ', ';
+            return (
+              <span class={`lang-${locale}`}>
+                {copy.before}
+                <span class='font-medium text-[#2d2a2a] dark:text-[#f3eded]'>
+                  {copy.school}
+                </span>
+                {copy.mid}
+                <span class='text-[#bf3a2b] dark:text-[#e05343] italic'>
+                  {copy.cLang}
+                </span>
+                {copy.and}
+                <span class='text-[#bf3a2b] dark:text-[#e05343] italic'>
+                  {copy.pythonLang}
+                </span>
+                {copy.after}
+                <span class='font-medium text-[#2d2a2a] dark:text-[#f3eded]'>
+                  {copy.react}
+                </span>
+                {separator}
+                <span class='font-medium text-[#2d2a2a] dark:text-[#f3eded]'>
+                  {copy.reactNative}
+                </span>
+                {copy.backend}
+              </span>
+            );
+          })
+        }
+      </p>
+
+      <div class='grid grid-cols-1 md:grid-cols-2 gap-12 pt-8'>
+        {about.cards.map((card) => <AboutCard card={card} />)}
+      </div>
+
+      <div class='pt-8 flex flex-wrap items-center gap-8'>
+        <a class='group inline-flex flex-col no-underline' href='#contact'>
+          <span
+            class='text-xl font-semibold group-hover:text-[#bf3a2b] dark:group-hover:text-[#e05343] text-[#2d2a2a] dark:text-[#f3eded] transition-colors min-h-7 flex items-center'
+          >
+            <BilingualText text={about.collaborate} />
+          </span>
+          <span
+            class='h-px w-full bg-[#2d2a2a] dark:bg-[#f3eded] group-hover:bg-[#bf3a2b] dark:group-hover:bg-[#e05343] transition-all'
+          ></span>
+        </a>
+
+        {
+          resumeButtons.map((btn) => (
+            <a
+              href={btn.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              class:list={[
+                btn.langClass,
+                'inline-flex items-center justify-center gap-2 border border-[#bf3a2b] dark:border-[#e05343] text-[#bf3a2b] dark:text-[#e05343] hover:bg-[#bf3a2b] dark:hover:bg-[#e05343] hover:text-white dark:hover:text-white px-5 py-2.5 text-xs tracking-widest uppercase font-medium transition-all duration-300 rounded-sm min-w-[170px] sm:min-w-[190px]',
+              ]}
+            >
+              <span
+                class='material-symbols-outlined text-sm'
+                aria-hidden='true'
+              >
+                download
+              </span>
+              <span>{btn.label}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

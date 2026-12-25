@@ -1,0 +1,33 @@
+---
+import type { LocalizedText } from '../../i18n/types';
+import BilingualText from './BilingualText.astro';
+
+interface Props {
+  num: string;
+  title: LocalizedText;
+  subtitle?: LocalizedText;
+  class?: string;
+}
+
+const { num, title, subtitle, class: className = '' } = Astro.props;
+---
+
+<div>
+  <h2
+    class:list={[
+      'text-xs tracking-[0.4em] uppercase text-[#bf3a2b] dark:text-[#e05343] font-bold flex items-center transition-colors duration-300',
+      subtitle ? 'mb-4' : 'mb-8',
+      className,
+    ]}
+  >
+    <span class='mr-4'>{num}</span>
+    <BilingualText text={title} />
+  </h2>
+  {
+    subtitle && (
+      <p class='text-[#5a5252] dark:text-[#a89f9f] font-normal italic text-sm'>
+        <BilingualText text={subtitle} />
+      </p>
+    )
+  }
+</div>

@@ -1,0 +1,150 @@
+---
+import { translations } from '../../i18n/translations';
+import BilingualText from '../ui/BilingualText.astro';
+
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const prefix = isHome ? '' : '/';
+const { items } = translations.nav;
+---
+
+<ul
+  id='nav-list'
+  class='flex flex-wrap items-center justify-end gap-x-7 sm:gap-x-9 md:gap-x-11 gap-y-2 text-xs sm:text-[13px] md:text-sm tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] uppercase font-medium text-[#5a5252] dark:text-[#a89f9f]'
+>
+  {
+    items.map((item, idx) => {
+      const initiallyActive = isHome && idx === 0;
+      return (
+        <li>
+          <a
+            class:list={['nav-link py-1', initiallyActive && 'is-active']}
+            href={`${prefix}#${item.id}`}
+            data-section={item.id}
+            aria-current={initiallyActive ? 'location' : undefined}
+          >
+            <span
+              class:list={[
+                'nav-bracket nav-bracket-open',
+                !initiallyActive && 'hidden',
+              ]}
+              aria-hidden='true'
+            >
+              「
+            </span>
+            <BilingualText text={item.label} />
+            <span
+              class:list={[
+                'nav-bracket nav-bracket-close',
+                !initiallyActive && 'hidden',
+              ]}
+              aria-hidden='true'
+            >
+              」
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .nav-link {
+    position: relative;
+    color: #5a5252;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  :global(.dark) .nav-link {
+    color: #a89f9f;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-link:active,
+  .nav-link.is-active {
+    color: #bf3a2b !important;
+  }
+
+  :global(.dark) .nav-link:hover,
+  :global(.dark) .nav-link:focus,
+  :global(.dark) .nav-link:active,
+  :global(.dark) .nav-link.is-active {
+    color: #e05343 !important;
+  }
+
+  .nav-link.is-active {
+    font-weight: 600;
+  }
+
+  .nav-bracket {
+    position: absolute;
+    top: 50%;
+    color: #bf3a2b;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .nav-bracket.hidden {
+    display: none;
+  }
+
+  .nav-bracket-open {
+    right: 100%;
+    margin-right: 0.45rem;
+    animation: bracketOpenIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .nav-bracket-close {
+    left: 100%;
+    margin-left: 0.35rem;
+    animation: bracketCloseIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(.dark) .nav-bracket {
+    color: #e05343;
+  }
+
+  @keyframes bracketOpenIn {
+    from {
+      opacity: 0;
+      transform: translate(5px, -50%) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, -50%) scale(1);
+    }
+  }
+
+  @keyframes bracketCloseIn {
+    from {
+      opacity: 0;
+      transform: translate(-5px, -50%) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, -50%) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-bracket-open,
+    .nav-bracket-close {
+      animation: none;
+      transform: translateY(-50%);
+    }
+  }
+</style>

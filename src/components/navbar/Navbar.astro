@@ -1,0 +1,32 @@
+---
+import NavLinks from './NavLinks.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
+import VerticalRail from './VerticalRail.astro';
+
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+---
+
+<header id='site-header' data-is-home={isHome ? 'true' : 'false'}>
+  <nav
+    aria-label='Primary'
+    class='fixed top-0 left-0 right-0 p-3 sm:p-4 md:p-6 z-50 bg-[#f8f6f6]/95 dark:bg-[#121111]/95 md:bg-transparent md:dark:bg-transparent backdrop-blur-md flex items-center justify-end gap-3 sm:gap-4 md:gap-6 border-b border-[#8c8484]/5 dark:border-white/5 md:border-b-0 transition-colors duration-300'
+  >
+    <NavLinks isHome={isHome} />
+    <ThemeToggle />
+    <LanguageToggle />
+  </nav>
+</header>
+
+<VerticalRail />
+
+<script>
+  import { initTheme } from '../../scripts/theme';
+  import { initLanguage } from '../../scripts/language';
+  import { initActiveNav } from '../../scripts/activeNav';
+
+  initTheme();
+  initLanguage();
+  initActiveNav();
+</script>

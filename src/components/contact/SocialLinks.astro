@@ -1,0 +1,57 @@
+---
+import { siteConfig } from '../../config/site';
+import { translations } from '../../i18n/translations';
+
+const { contact } = translations;
+
+const links = [
+  {
+    href: siteConfig.social.github,
+    icon: 'code',
+    label: contact.github,
+  },
+  {
+    href: siteConfig.social.linkedin,
+    icon: 'groups',
+    label: contact.linkedin,
+  },
+  {
+    href: siteConfig.resumes.en,
+    icon: 'description',
+    label: contact.cvPdf.en,
+    langClass: 'lang-en',
+  },
+  {
+    href: siteConfig.resumes.ja,
+    icon: 'description',
+    label: contact.cvPdf.ja,
+    langClass: 'lang-ja',
+  },
+];
+---
+
+<div class='flex items-center justify-center space-x-12 pt-8'>
+  {
+    links.map((link) => (
+      <a
+        class:list={[
+          link.langClass,
+          'text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors flex flex-col items-center gap-2 group w-24',
+        ]}
+        href={link.href}
+        target='_blank'
+        rel='noopener noreferrer'
+      >
+        <span
+          class='material-symbols-outlined text-2xl group-hover:scale-110 transition-transform'
+          aria-hidden='true'
+        >
+          {link.icon}
+        </span>
+        <span class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'>
+          {link.label}
+        </span>
+      </a>
+    ))
+  }
+</div>

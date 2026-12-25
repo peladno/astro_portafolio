@@ -1,0 +1,19 @@
+---
+interface Props {
+  text: string;
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+
+const { text, size = 'sm', class: className = '' } = Astro.props;
+---
+
+{
+  size === 'lg' ? (
+    <div class:list={['hanko-large shadow-sm', className]}>
+      <span class='text-base font-semibold'>{text}</span>
+    </div>
+  ) : (
+    <span class:list={['hanko text-xs', className]}>{text}</span>
+  )
+}

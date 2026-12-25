@@ -1,0 +1,105 @@
+---
+import type { LocalizedText } from '../../i18n/types';
+import BilingualText from './BilingualText.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  label: LocalizedText;
+  placeholder: LocalizedText;
+  type?: 'text' | 'email' | 'textarea';
+  required?: boolean;
+  minlength?: number;
+  maxlength?: number;
+  rows?: number;
+  autocomplete?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  placeholder,
+  type = 'text',
+  required = true,
+  minlength,
+  maxlength,
+  rows = 5,
+  autocomplete,
+} = Astro.props;
+
+const errorId = `${id}-error`;
+const fieldClasses =
+  'contact-field w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300';
+---
+
+<div>
+  <label
+    for={id}
+    class='block text-[10px] uppercase tracking-[0.2em] font-bold text-[#5a5252] dark:text-[#a89f9f] mb-2'
+  >
+    <BilingualText text={label} />
+    {
+      required && (
+        <span
+          class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5'
+          aria-hidden='true'
+        >
+          *
+        </span>
+      )
+    }
+  </label>
+
+  {
+    type === 'textarea' ? (
+      <textarea
+        id={id}
+        name={name}
+        required={required}
+        rows={rows}
+        minlength={minlength}
+        maxlength={maxlength}
+        aria-invalid='false'
+        data-error={errorId}
+        placeholder={placeholder.en}
+        data-placeholder-en={placeholder.en}
+        data-placeholder-ja={placeholder.ja}
+        class:list={[fieldClasses, 'resize-y']}
+      />
+    ) : (
+      <input
+        type={type}
+        id={id}
+        name={name}
+        required={required}
+        minlength={minlength}
+        maxlength={maxlength}
+        autocomplete={autocomplete}
+        aria-invalid='false'
+        data-error={errorId}
+        placeholder={placeholder.en}
+        data-placeholder-en={placeholder.en}
+        data-placeholder-ja={placeholder.ja}
+        class={fieldClasses}
+      />
+    )
+  }
+
+  {
+    Astro.slots.has('footer') ? (
+      <div class='flex justify-between items-center mt-1'>
+        <p
+          id={errorId}
+          class='hidden text-[11px] text-[#bf3a2b] dark:text-[#e05343]'
+        />
+        <slot name='footer' />
+      </div>
+    ) : (
+      <p
+        id={errorId}
+        class='hidden mt-1 text-[11px] text-[#bf3a2b] dark:text-[#e05343]'
+      />
+    )
+  }
+</div>

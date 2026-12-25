@@ -1,0 +1,119 @@
+---
+import { siteConfig } from '../../config/site';
+import { translations } from '../../i18n/translations';
+import BilingualText from '../ui/BilingualText.astro';
+import FormField from '../ui/FormField.astro';
+
+const { form } = translations.contact;
+const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
+const { maxMessageLength, minNameLength, minMessageLength } =
+  siteConfig.contactForm;
+---
+
+<div class='max-w-xl mx-auto w-full pt-8 text-left'>
+  <form
+    id='contact-form'
+    action={contactFormUrl}
+    method='POST'
+    class='space-y-6 bg-white/40 dark:bg-[#1c1a1a]/40 p-8 sm:p-10 border border-[#8c8484]/15 dark:border-white/10 rounded-sm backdrop-blur-xs transition-colors'
+    novalidate
+  >
+    <!-- Honeypot anti-spam -->
+    <div class='hidden' aria-hidden='true'>
+      <label for='_gotcha_field'>Do not fill this out if you are human:</label>
+      <input
+        type='text'
+        name='_gotcha'
+        id='_gotcha_field'
+        tabindex='-1'
+        autocomplete='off'
+      />
+    </div>
+
+    <FormField
+      id='contact-name'
+      name='name'
+      type='text'
+      label={form.nameLabel}
+      placeholder={form.namePlaceholder}
+      minlength={minNameLength}
+      maxlength={80}
+      autocomplete='name'
+    />
+
+    <FormField
+      id='contact-email'
+      name='email'
+      type='email'
+      label={form.emailLabel}
+      placeholder={form.emailPlaceholder}
+      maxlength={120}
+      autocomplete='email'
+    />
+
+    <FormField
+      id='contact-message'
+      name='message'
+      type='textarea'
+      label={form.messageLabel}
+      placeholder={form.messagePlaceholder}
+      minlength={minMessageLength}
+      maxlength={maxMessageLength}
+      rows={5}
+    >
+      <span
+        slot='footer'
+        id='char-count'
+        class='text-[10px] text-[#8c8484] ml-auto'
+      >
+        0 / {maxMessageLength}
+      </span>
+    </FormField>
+
+    <div class='pt-2'>
+      <button
+        type='submit'
+        id='submit-btn'
+        class='w-full cursor-pointer py-3.5 px-6 border border-[#bf3a2b] dark:border-[#e05343] bg-[#bf3a2b]/5 dark:bg-[#e05343]/10 hover:bg-[#bf3a2b] dark:hover:bg-[#e05343] text-[#bf3a2b] dark:text-[#e05343] hover:text-white dark:hover:text-white text-xs uppercase tracking-[0.25em] font-bold transition-all duration-300 flex items-center justify-center gap-2 group'
+      >
+        <span id='submit-idle' class='inline-flex items-center gap-2'>
+          <span class='btn-text'>
+            <BilingualText text={form.submit} />
+          </span>
+          <span
+            class='material-symbols-outlined text-sm transition-transform group-hover:translate-x-1'
+            aria-hidden='true'
+          >
+            send
+          </span>
+        </span>
+        <span id='submit-sending' class='hidden'>
+          <BilingualText text={form.sending} />
+        </span>
+      </button>
+    </div>
+
+    <div
+      id='form-status'
+      class='hidden p-4 text-xs font-medium text-center rounded-xs transition-all'
+      role='alert'
+    >
+    </div>
+  </form>
+</div>
+
+<script>
+  import { initContactForm } from '../../scripts/contactForm';
+
+  initContactForm();
+</script>
+
+<style>
+  :global(.contact-field:user-invalid) {
+    border-color: #bf3a2b;
+  }
+
+  :global(.dark .contact-field:user-invalid) {
+    border-color: #e05343;
+  }
+</style>

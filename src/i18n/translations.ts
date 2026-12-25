@@ -1,50 +1,39 @@
-export interface SkillItem {
-  icon: string;
-  name: string;
-}
+import type {
+  AboutCardData,
+  ExperienceItemData,
+  NavItem,
+  ProjectData,
+  SkillGroupData,
+} from './types';
 
-export interface SkillGroupData {
-  titleEn: string;
-  titleJa: string;
-  wide?: boolean;
-  skills: SkillItem[];
-}
-
-export interface ProjectData {
-  id: number;
-  caseNumber: string;
-  nameEn: string;
-  nameJa: string;
-  descriptionEn: string;
-  descriptionJa: string;
-  skills: string[];
-  img: string;
-  web?: string;
-  github?: string;
-}
-
-export interface ExperienceItemData {
-  periodEn: string;
-  periodJa: string;
-  titleEn: string;
-  titleJa: string;
-  organizationEn: string;
-  organizationJa: string;
-  bulletsEn: string[];
-  bulletsJa: string[];
-}
+export type {
+  AboutCardData,
+  ExperienceItemData,
+  Locale,
+  LocalizedText,
+  NavItem,
+  ProjectData,
+  SkillGroupData,
+  SkillItem,
+} from './types';
 
 export const translations = {
   nav: {
-    home: { en: 'Home', ja: 'ホーム' },
-    about: { en: 'About', ja: '自己紹介' },
-    skills: { en: 'Skills', ja: 'スキル' },
-    projects: { en: 'Projects', ja: '実績' },
-    experience: { en: 'Path', ja: '経歴' },
-    contact: { en: 'Contact', ja: '連絡先' },
+    items: [
+      { id: 'home', label: { en: 'Home', ja: 'ホーム' } },
+      { id: 'about', label: { en: 'About', ja: '自己紹介' } },
+      { id: 'skills', label: { en: 'Skills', ja: 'スキル' } },
+      { id: 'projects', label: { en: 'Projects', ja: '実績' } },
+      { id: 'experience', label: { en: 'Path', ja: '経歴' } },
+      { id: 'contact', label: { en: 'Contact', ja: '連絡先' } },
+    ] as NavItem[],
     verticalText: {
       en: 'JAVIER PÉREZ — DEVELOPER',
       ja: 'ハビエル・ペレス — デベロッパー',
+    },
+    skipToContent: {
+      en: 'Skip to main content',
+      ja: 'メインコンテンツへスキップ',
     },
   },
   hero: {
@@ -99,15 +88,15 @@ export const translations = {
         backend: '、およびモダンなバックエンド開発に取り組んでいます。',
       },
     },
-    cards: {
-      systems: {
+    cards: [
+      {
         title: { en: '42 Tokyo & Systems', ja: '42 Tokyo & システム開発' },
         desc: {
           en: 'At 42 Tokyo, I build a rigorous systems foundation through peer-to-peer, project-based engineering. Diving deep into memory management, algorithms in C, and scripting in Python.',
           ja: '42 Tokyoにて、ピアラーニングを通じてコンピュータサイエンスの基礎を徹底的に習得。メモリ管理やC言語でのアルゴリズム実装、Pythonによるスクリプト自動化に取り組んでいます。',
         },
       },
-      craft: {
+      {
         title: {
           en: 'Culinary Precision & Craft',
           ja: '製菓の精密さ & クラフトマンシップ',
@@ -117,7 +106,7 @@ export const translations = {
           ja: '製菓の世界で培った緻密さや規律、細部へのこだわりを活かし、保守性の高いコード設計と直感的なWeb・モバイル体験を創り出します。',
         },
       },
-      global: {
+      {
         title: {
           en: 'Global Horizons & Communication',
           ja: '国際的な視野 & コミュニケーション',
@@ -126,8 +115,9 @@ export const translations = {
           en: 'Living and programming in Tokyo. Bilingual in Spanish and English (IELTS 5.5), and actively advancing in Japanese (日本語) to collaborate in diverse, multicultural engineering teams.',
           ja: '東京在住。スペイン語・英語（IELTS 5.5）のバイリンガル。日本の開発チームで円滑に協働できるよう、日本語（JLPT受験に向けて学習中）のコミュニケーション力も日々磨いています。',
         },
+        wide: true,
       },
-    },
+    ] as AboutCardData[],
     collaborate: { en: 'Collaborate with me', ja: 'お問い合わせ・協業' },
     downloadCV: { en: 'Download CV', ja: '履歴書 (CV) ダウンロード' },
   },
@@ -136,8 +126,7 @@ export const translations = {
     sectionTitle: { en: 'Skills', ja: 'スキル' },
     groups: [
       {
-        titleEn: 'Systems & Core Languages',
-        titleJa: 'システム & コア言語',
+        title: { en: 'Systems & Core Languages', ja: 'システム & コア言語' },
         skills: [
           { icon: 'terminal', name: 'C (Systems & Algorithms)' },
           { icon: 'code', name: 'Python' },
@@ -146,8 +135,7 @@ export const translations = {
         ],
       },
       {
-        titleEn: 'Frontend & Mobile',
-        titleJa: 'フロントエンド & モバイル',
+        title: { en: 'Frontend & Mobile', ja: 'フロントエンド & モバイル' },
         skills: [
           { icon: 'layers', name: 'React & React Native' },
           { icon: 'smartphone', name: 'Expo' },
@@ -156,8 +144,7 @@ export const translations = {
         ],
       },
       {
-        titleEn: 'Backend & Data',
-        titleJa: 'バックエンド & データベース',
+        title: { en: 'Backend & Data', ja: 'バックエンド & データベース' },
         skills: [
           { icon: 'api', name: 'Node.js & Express' },
           { icon: 'database', name: 'MongoDB' },
@@ -166,8 +153,7 @@ export const translations = {
         ],
       },
       {
-        titleEn: 'Tools & Workflow',
-        titleJa: 'ツール & 開発手法',
+        title: { en: 'Tools & Workflow', ja: 'ツール & 開発手法' },
         skills: [
           { icon: 'account_tree', name: 'Git & GitHub' },
           { icon: 'inventory_2', name: 'Docker' },
@@ -188,12 +174,14 @@ export const translations = {
       {
         id: 1,
         caseNumber: '01',
-        nameEn: 'Inventory Mobile App',
-        nameJa: '在庫管理モバイルアプリ',
-        descriptionEn:
-          'Cross-platform mobile application managing local inventory data with SQLite and Firebase authentication, built with Expo and Redux.',
-        descriptionJa:
-          'SQLiteによるローカル永続化とFirebase認証を組み込んだ、クロスプラットフォーム在庫管理アプリ（React Native / Expo / Redux）。',
+        name: {
+          en: 'Inventory Mobile App',
+          ja: '在庫管理モバイルアプリ',
+        },
+        description: {
+          en: 'Cross-platform mobile application managing local inventory data with SQLite and Firebase authentication, built with Expo and Redux.',
+          ja: 'SQLiteによるローカル永続化とFirebase認証を組み込んだ、クロスプラットフォーム在庫管理アプリ（React Native / Expo / Redux）。',
+        },
         skills: ['React Native', 'Redux', 'Expo', 'SQLite', 'Firebase'],
         img: '/images/projects/inventoryapp.webp',
         github: 'https://github.com/peladno/inventory-reactNativeApp',
@@ -201,40 +189,30 @@ export const translations = {
       {
         id: 2,
         caseNumber: '02',
-        nameEn: 'E-Commerce (E-Shop)',
-        nameJa: 'ECプラットフォーム (E-Shop)',
-        descriptionEn:
-          'Full-stack e-commerce web application with product catalog, cart workflows, and REST API backend built with Express and Supabase.',
-        descriptionJa:
-          '商品カタログからカート機能、ExpressとSupaBaseによるREST APIバックエンドまで一貫して構築したフルスタックECプラットフォーム。',
+        name: {
+          en: 'E-Commerce (E-Shop)',
+          ja: 'ECプラットフォーム (E-Shop)',
+        },
+        description: {
+          en: 'Full-stack e-commerce web application with product catalog, cart workflows, and REST API backend built with Express and Supabase.',
+          ja: '商品カタログからカート機能、ExpressとSupaBaseによるREST APIバックエンドまで一貫して構築したフルスタックECプラットフォーム。',
+        },
         skills: ['React', 'Node.js', 'Supabase', 'Tailwind', 'Express'],
         img: '/images/projects/eshop.webp',
         web: 'https://eshop-project-29f5e.web.app/',
         github: 'https://github.com/peladno/eshop-project',
       },
-      // {
-      //   id: 3,
-      //   caseNumber: '03',
-      //   nameEn: 'Recipe Generator',
-      //   nameJa: 'レシピジェネレーター',
-      //   descriptionEn:
-      //     'Dynamic recipe generator and culinary catalog application built with Vanilla JavaScript, Sass, and Bootstrap.',
-      //   descriptionJa:
-      //     'Vanilla JavaScript、Sass、Bootstrapで構築した、動的なレシピ検索・提案Webアプリケーション。',
-      //   skills: ['JavaScript', 'HTML5', 'Sass', 'Bootstrap'],
-      //   img: '/images/projects/recipes.png',
-      //   web: 'https://peladno.github.io/JS28160JavierPerez/',
-      //   github: 'https://github.com/peladno/JS28160JavierPerez',
-      // },
       {
         id: 3,
         caseNumber: '03',
-        nameEn: 'DevSafio Platform',
-        nameJa: 'DevSafio 就職支援プラットフォーム',
-        descriptionEn:
-          'Web platform connecting junior developers with job opportunities, focusing on frontend architecture and agile Scrum delivery.',
-        descriptionJa:
-          'ジュニア開発者と就職機会を繋ぐプラットフォーム開発。Docker環境とScrumアジャイル開発によるフロントエンド設計を担当。',
+        name: {
+          en: 'DevSafio Platform',
+          ja: 'DevSafio 就職支援プラットフォーム',
+        },
+        description: {
+          en: 'Web platform connecting junior developers with job opportunities, focusing on frontend architecture and agile Scrum delivery.',
+          ja: 'ジュニア開発者と就職機会を繋ぐプラットフォーム開発。Docker環境とScrumアジャイル開発によるフロントエンド設計を担当。',
+        },
         skills: ['React', 'Docker', 'Scrum / Jira', 'Git'],
         img: '/images/projects/devsafio.webp',
         github: 'https://github.com/dlab-team/c6-frontend',
@@ -242,11 +220,14 @@ export const translations = {
       {
         id: 4,
         caseNumber: '04',
-        nameEn: '42 python modules',
-        nameJa: '42 Pythonモジュール',
-        descriptionEn: 'Python projects for 42 Tokyo school',
-        descriptionJa:
-          '42 Tokyoのカリキュラム課題として開発したPythonプロジェクト。',
+        name: {
+          en: '42 python modules',
+          ja: '42 Pythonモジュール',
+        },
+        description: {
+          en: 'Python projects for 42 Tokyo school',
+          ja: '42 Tokyoのカリキュラム課題として開発したPythonプロジェクト。',
+        },
         skills: ['Python'],
         img: '/images/projects/python_modules.webp',
         github: 'https://github.com/dlab-team/c6-frontend',
@@ -254,12 +235,14 @@ export const translations = {
       {
         id: 5,
         caseNumber: '05',
-        nameEn: 'Shared Calendar API (In progress)',
-        nameJa: '共有カレンダーAPI（進行中）',
-        descriptionEn:
-          'A robust backend API for a shared calendar application, built with Node.js, Express, and TypeScript. This project uses Hexagonal Architecture to ensure modularity, testability, and maintainability.',
-        descriptionJa:
-          '共有カレンダーアプリ向けに開発した堅牢なバックエンドREST API。Node.js、Express、TypeScriptを採用し、高い保守性とテスト容易性を担保するためヘキサゴナルアーキテクチャに基づいて設計しています。',
+        name: {
+          en: 'Shared Calendar API (In progress)',
+          ja: '共有カレンダーAPI（進行中）',
+        },
+        description: {
+          en: 'A robust backend API for a shared calendar application, built with Node.js, Express, and TypeScript. This project uses Hexagonal Architecture to ensure modularity, testability, and maintainability.',
+          ja: '共有カレンダーアプリ向けに開発した堅牢なバックエンドREST API。Node.js、Express、TypeScriptを採用し、高い保守性とテスト容易性を担保するためヘキサゴナルアーキテクチャに基づいて設計しています。',
+        },
         skills: ['Node js', 'Typescript', 'PostgreSQL'],
         img: '/images/projects/calendar_api.webp',
         github: 'https://github.com/dlab-team/c6-frontend',
@@ -267,12 +250,14 @@ export const translations = {
       {
         id: 6,
         caseNumber: '06',
-        nameEn: 'A-Maze-ing (In progress)',
-        nameJa: 'A-maze-ing（進行中）',
-        descriptionEn:
-          'A-Maze-ing is a Python 3.10+ maze generation, solving, and visualization application built as part of the 42 curriculum. The program reads a configuration file, generates a valid 2D maze (either a perfect maze with a unique path between any two cells or a braided playable board suitable for Pac-Man-style games), calculates the optimal shortest path from entry to exit using Breadth-First Search (BFS), serializes the maze to a file using a 4-bit hexadecimal wall bitmask format, and presents an interactive terminal-based ASCII interface.',
-        descriptionJa:
-          '42 Tokyoのカリキュラム課題として開発した、Python製の迷路生成・探索・可視化アプリ。設定ファイルを読み込んで2D迷路を生成し、幅優先探索（BFS）でスタートからゴールまでの最短ルートを算出。迷路データは16進数の壁ビットマスク形式で保存し、ターミナル上に直感的なASCIIアートで迷路を描画します。',
+        name: {
+          en: 'A-Maze-ing (In progress)',
+          ja: 'A-maze-ing（進行中）',
+        },
+        description: {
+          en: 'A-Maze-ing is a Python 3.10+ maze generation, solving, and visualization application built as part of the 42 curriculum. The program reads a configuration file, generates a valid 2D maze (either a perfect maze with a unique path between any two cells or a braided playable board suitable for Pac-Man-style games), calculates the optimal shortest path from entry to exit using Breadth-First Search (BFS), serializes the maze to a file using a 4-bit hexadecimal wall bitmask format, and presents an interactive terminal-based ASCII interface.',
+          ja: '42 Tokyoのカリキュラム課題として開発した、Python製の迷路生成・探索・可視化アプリ。設定ファイルを読み込んで2D迷路を生成し、幅優先探索（BFS）でスタートからゴールまでの最短ルートを算出。迷路データは16進数の壁ビットマスク形式で保存し、ターミナル上に直感的なASCIIアートで迷路を描画します。',
+        },
         skills: ['Python', 'Pytest', 'Poetry'],
         img: '/images/projects/a-maze-ing.webp',
         github: 'https://github.com/peladno/a-maze-ing',
@@ -288,68 +273,79 @@ export const translations = {
     },
     items: [
       {
-        periodEn: '04/2026— Present',
-        periodJa: '現在 — 在籍中',
-        titleEn: 'Software Engineering Student',
-        titleJa: 'ソフトウェアエンジニアリング専攻',
-        organizationEn: '42 Tokyo',
-        organizationJa: '42 Tokyo',
-        bulletsEn: [
-          'Rigorous systems programming in C: memory management, pointer arithmetic, data structures, and UNIX architecture.',
-          'Scripting and automation in Python within a strict peer-to-peer, project-based curriculum.',
-        ],
-        bulletsJa: [
-          'C言語による低レイヤプログラミング：メモリ管理、ポインタ操作、データ構造、UNIXシステム設計。',
-          'ピアラーニング（P2P）形式のプロジェクト課題を通じたPythonによるスクリプト開発と自動化。',
-        ],
+        period: { en: '04/2026— Present', ja: '現在 — 在籍中' },
+        title: {
+          en: 'Software Engineering Student',
+          ja: 'ソフトウェアエンジニアリング専攻',
+        },
+        organization: { en: '42 Tokyo', ja: '42 Tokyo' },
+        bullets: {
+          en: [
+            'Rigorous systems programming in C: memory management, pointer arithmetic, data structures, and UNIX architecture.',
+            'Scripting and automation in Python within a strict peer-to-peer, project-based curriculum.',
+          ],
+          ja: [
+            'C言語による低レイヤプログラミング：メモリ管理、ポインタ操作、データ構造、UNIXシステム設計。',
+            'ピアラーニング（P2P）形式のプロジェクト課題を通じたPythonによるスクリプト開発と自動化。',
+          ],
+        },
       },
       {
-        periodEn: '03/2023 — 03/2024',
-        periodJa: '2023年3月 — 2024年3月',
-        titleEn: 'Mobile Developer',
-        titleJa: 'モバイルアプリ開発者',
-        organizationEn: 'Cross-Platform Mobile Engineering',
-        organizationJa: 'クロスプラットフォームモバイル開発',
-        bulletsEn: [
-          'Developed, tested, and maintained cross-platform mobile apps using React Native and Redux.',
-          'Integrated REST APIs, third-party libraries, and optimized application responsiveness.',
-        ],
-        bulletsJa: [
-          'React NativeとReduxを用いたクロスプラットフォームモバイルアプリの開発・テスト・保守。',
-          'REST API連携、サードパーティライブラリ導入、アプリ応答性の最適化。',
-        ],
+        period: { en: '03/2023 — 03/2024', ja: '2023年3月 — 2024年3月' },
+        title: { en: 'Mobile Developer', ja: 'モバイルアプリ開発者' },
+        organization: {
+          en: 'Cross-Platform Mobile Engineering',
+          ja: 'クロスプラットフォームモバイル開発',
+        },
+        bullets: {
+          en: [
+            'Developed, tested, and maintained cross-platform mobile apps using React Native and Redux.',
+            'Integrated REST APIs, third-party libraries, and optimized application responsiveness.',
+          ],
+          ja: [
+            'React NativeとReduxを用いたクロスプラットフォームモバイルアプリの開発・テスト・保守。',
+            'REST API連携、サードパーティライブラリ導入、アプリ応答性の最適化。',
+          ],
+        },
       },
       {
-        periodEn: '12/2022 — 02/2023',
-        periodJa: '2022年12月 — 2023年2月',
-        titleEn: 'Frontend Developer',
-        titleJa: 'フロントエンド開発者',
-        organizationEn: 'DevSafio Incubator',
-        organizationJa: 'DevSafio インキュベーター',
-        bulletsEn: [
-          'Built frontend architecture and reusable UI components for a junior developer employment platform.',
-          'Coordinated workflow and sprint reviews using Scrum methodologies, Jira, and Git.',
-        ],
-        bulletsJa: [
-          'ジュニアエンジニア向け求人プラットフォームのフロントエンド設計および再利用可能なUIコンポーネント開発。',
-          'Scrum、Jira、Gitを用いたアジャイル開発とスプリント管理。',
-        ],
+        period: { en: '12/2022 — 02/2023', ja: '2022年12月 — 2023年2月' },
+        title: { en: 'Frontend Developer', ja: 'フロントエンド開発者' },
+        organization: {
+          en: 'DevSafio Incubator',
+          ja: 'DevSafio インキュベーター',
+        },
+        bullets: {
+          en: [
+            'Built frontend architecture and reusable UI components for a junior developer employment platform.',
+            'Coordinated workflow and sprint reviews using Scrum methodologies, Jira, and Git.',
+          ],
+          ja: [
+            'ジュニアエンジニア向け求人プラットフォームのフロントエンド設計および再利用可能なUIコンポーネント開発。',
+            'Scrum、Jira、Gitを用いたアジャイル開発とスプリント管理。',
+          ],
+        },
       },
       {
-        periodEn: 'Formation & Transition',
-        periodJa: '教育 & キャリア転身',
-        titleEn: 'Software Engineering Transition',
-        titleJa: 'エンジニアへのキャリア転身',
-        organizationEn: 'Coderhouse & Self-Taught Journey',
-        organizationJa: 'Coderhouse & 独学',
-        bulletsEn: [
-          'Certified in React JS, JavaScript (ES6+), and Web Development (Coderhouse).',
-          'Transferred high-discipline, structured problem-solving from professional pastry chef background into software development.',
-        ],
-        bulletsJa: [
-          'CoderhouseにてWeb開発、JavaScript、React認定を取得。',
-          '製菓シェフ時代に培った高い自己規律と構造的な問題解決力を、ソフトウェア開発に応用・実践。',
-        ],
+        period: { en: 'Formation & Transition', ja: '教育 & キャリア転身' },
+        title: {
+          en: 'Software Engineering Transition',
+          ja: 'エンジニアへのキャリア転身',
+        },
+        organization: {
+          en: 'Coderhouse & Self-Taught Journey',
+          ja: 'Coderhouse & 独学',
+        },
+        bullets: {
+          en: [
+            'Certified in React JS, JavaScript (ES6+), and Web Development (Coderhouse).',
+            'Transferred high-discipline, structured problem-solving from professional pastry chef background into software development.',
+          ],
+          ja: [
+            'CoderhouseにてWeb開発、JavaScript、React認定を取得。',
+            '製菓シェフ時代に培った高い自己規律と構造的な問題解決力を、ソフトウェア開発に応用・実践。',
+          ],
+        },
       },
     ] as ExperienceItemData[],
   },
@@ -387,6 +383,20 @@ export const translations = {
       rateLimit: {
         en: 'Please wait a moment before sending another message.',
         ja: '短時間に連続して送信することはできません。少し待ってからお試しください。',
+      },
+      validation: {
+        name: {
+          en: 'Please enter a name with at least 2 characters.',
+          ja: 'お名前を2文字以上でご入力ください。',
+        },
+        email: {
+          en: 'Please enter a valid email address.',
+          ja: '有効なメールアドレスをご入力ください。',
+        },
+        message: {
+          en: 'Please enter a message with at least 10 characters.',
+          ja: 'メッセージを10文字以上でご入力ください。',
+        },
       },
     },
     github: 'GitHub',

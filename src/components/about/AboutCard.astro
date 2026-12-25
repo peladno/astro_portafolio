@@ -1,0 +1,35 @@
+---
+import type { AboutCardData } from '../../i18n/types';
+import BilingualText from '../ui/BilingualText.astro';
+
+interface Props {
+  card: AboutCardData;
+}
+
+const { card } = Astro.props;
+---
+
+<div
+  class:list={[
+    card.wide
+      ? 'md:col-span-2 pt-6 border-t border-[#8c8484]/10 dark:border-white/10'
+      : 'flex flex-col justify-start',
+  ]}
+>
+  <h3
+    class:list={[
+      'text-[10px] tracking-[0.2em] uppercase font-bold text-[#5a5252] dark:text-[#a89f9f] min-h-5 flex items-center',
+      card.wide ? 'mb-3' : 'mb-4',
+    ]}
+  >
+    <BilingualText text={card.title} />
+  </h3>
+  <p
+    class:list={[
+      'text-sm text-[#5a5252] dark:text-[#a89f9f] leading-loose font-normal',
+      card.wide ? 'min-h-14' : 'min-h-26',
+    ]}
+  >
+    <BilingualText text={card.desc} />
+  </p>
+</div>

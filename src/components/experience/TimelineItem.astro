@@ -1,0 +1,97 @@
+---
+import type { ExperienceItemData } from '../../i18n/types';
+import BilingualText from '../ui/BilingualText.astro';
+
+interface Props {
+  item: ExperienceItemData;
+  isEven: boolean;
+}
+
+const { item, isEven } = Astro.props;
+const bulletClass = isEven ? 'mr-3' : 'ml-0 md:ml-3 mr-3 md:mr-0';
+---
+
+<div
+  class:list={[
+    'relative flex flex-col items-start md:items-start',
+    isEven ? 'md:flex-row' : 'md:flex-row-reverse',
+  ]}
+>
+  <div
+    class:list={[
+      'hidden md:block w-1/2 pt-1.5',
+      isEven ? 'pr-12 text-right' : 'pl-12 text-left',
+    ]}
+  >
+    <span
+      class='text-[10px] font-bold tracking-widest text-[#bf3a2b] dark:text-[#e05343] uppercase'
+    >
+      <BilingualText text={item.period} />
+    </span>
+  </div>
+
+  <div
+    class='absolute left-0 md:left-1/2 top-2 w-3 h-3 bg-[#bf3a2b] dark:bg-[#e05343] rounded-full transform -translate-x-1/2 z-10 border-4 border-[#f8f6f6] dark:border-[#121111] transition-colors duration-300'
+    aria-hidden='true'
+  >
+  </div>
+
+  <div
+    class:list={[
+      'w-full md:w-1/2 pl-8',
+      isEven ? 'md:pl-12' : 'md:pl-0 md:pr-12 md:text-right',
+    ]}
+  >
+    <span
+      class='md:hidden block text-[10px] font-bold tracking-widest text-[#bf3a2b] dark:text-[#e05343] uppercase mb-2'
+    >
+      <BilingualText text={item.period} />
+    </span>
+
+    <h3
+      class:list={[
+        'text-xl serif-thin mb-1 min-h-7 flex items-center text-[#2d2a2a] dark:text-[#f3eded]',
+        !isEven && 'md:justify-end',
+      ]}
+    >
+      <BilingualText text={item.title} />
+    </h3>
+
+    <p
+      class:list={[
+        'text-[#5a5252] dark:text-[#a89f9f] text-xs mb-4 uppercase tracking-widest min-h-5 flex items-center font-medium',
+        !isEven && 'md:justify-end',
+      ]}
+    >
+      <BilingualText text={item.organization} />
+    </p>
+
+    {
+      (['en', 'ja'] as const).map((locale) => (
+        <ul
+          class:list={[
+            `lang-${locale}`,
+            'space-y-3 text-sm font-normal leading-relaxed text-[#5a5252] dark:text-[#a89f9f]',
+          ]}
+        >
+          {item.bullets[locale].map((bullet) => (
+            <li
+              class:list={['flex items-start', !isEven && 'md:flex-row-reverse']}
+            >
+              <span
+                class:list={[
+                  'text-[#bf3a2b] dark:text-[#e05343]',
+                  bulletClass,
+                ]}
+                aria-hidden='true'
+              >
+                •
+              </span>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

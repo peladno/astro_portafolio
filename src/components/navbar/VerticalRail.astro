@@ -1,0 +1,18 @@
+---
+import { translations } from '../../i18n/translations';
+import BilingualText from '../ui/BilingualText.astro';
+---
+
+<div
+  class='fixed left-6 md:left-14 bottom-12 hidden md:flex flex-col items-center space-y-8 z-40'
+>
+  <div
+    class='vertical-text text-[10px] tracking-widest text-[#5a5252] dark:text-[#a89f9f] uppercase min-h-55 flex items-center justify-center font-medium transition-colors duration-300'
+  >
+    <BilingualText text={translations.nav.verticalText} />
+  </div>
+  <div
+    class='w-px h-12 bg-[#5a5252]/30 dark:bg-[#a89f9f]/30 transition-colors duration-300'
+  >
+  </div>
+</div>

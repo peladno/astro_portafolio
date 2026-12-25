@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-accent: #bf3a2b;
+  --color-accent-dark: #e05343;
+  --color-muted: #5a5252;
+  --color-muted-dark: #a89f9f;
+  --color-heading: #2d2a2a;
+  --color-heading-dark: #f3eded;
+}
+
+:root {
+  color-scheme: light dark;
+  --font-sans:
+    'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
+  --font-serif:
+    'Playfair Display', 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN',
+    serif;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: 'palt' 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+li {
+  list-style-type: none;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, textarea):focus-visible {
+  outline: 2px solid #bf3a2b;
+  outline-offset: 2px;
+}
+
+.dark :where(a:any-link, button, input, textarea):focus-visible {
+  outline-color: #e05343;
+}
+
+/* Accessibility utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: #bf3a2b;
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* Language Visibility Rules */
+html[lang='en'] .lang-ja {
+  display: none !important;
+}
+
+html[lang='ja'] .lang-en {
+  display: none !important;
+}
+
+html[lang='ja'] .lang-ja {
+  letter-spacing: 0.03em !important;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+/* Editorial Typography & Motifs */
+.serif-thin {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.hanko {
+  border: 1.5px solid #bf3a2b;
+  color: #bf3a2b;
+  padding: 5px 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  background: rgba(191, 58, 43, 0.04);
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.hanko-large {
+  min-width: 52px;
+  padding: 8px 16px;
+  border: 2px solid #bf3a2b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #bf3a2b;
+  letter-spacing: 0.25em;
+  position: relative;
+  background: rgba(191, 58, 43, 0.05);
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background-color 0.3s;
+}
+
+.dark .hanko,
+.dark .hanko-large {
+  border-color: #e05343;
+  color: #e05343;
+  background: rgba(224, 83, 67, 0.12);
+}
+
+.timeline-line {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #bf3a2b 10%,
+    #bf3a2b 90%,
+    transparent
+  );
+  opacity: 0.2;
+}
+
+.dark .timeline-line {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #e05343 10%,
+    #e05343 90%,
+    transparent
+  );
+  opacity: 0.35;
+}
+
+/* Circular reveal View Transition for light/dark theme switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transitioning,
+html.theme-transitioning * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

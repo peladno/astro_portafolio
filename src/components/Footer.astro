@@ -1,6 +1,16 @@
 ---
+import { siteConfig } from '../config/site';
 import { translations } from '../i18n/translations';
+import BilingualText from './ui/BilingualText.astro';
+
 const { footer } = translations;
+
+const links = [
+  { href: siteConfig.social.github, label: footer.github },
+  { href: siteConfig.social.linkedin, label: footer.linkedin },
+  { href: siteConfig.resumes.en, label: footer.cv.en, langClass: 'lang-en' },
+  { href: siteConfig.resumes.ja, label: footer.cv.ja, langClass: 'lang-ja' },
+];
 ---
 
 <footer
@@ -9,38 +19,21 @@ const { footer } = translations;
   <div
     class='min-h-5 flex items-center text-[#5a5252] dark:text-[#a89f9f] font-medium'
   >
-    <span class='lang-en'>{footer.copyright.en}</span>
-    <span class='lang-ja'>{footer.copyright.ja}</span>
+    <BilingualText text={footer.copyright} />
   </div>
   <div class='flex space-x-8 mt-4 md:mt-0 items-center'>
-    <a
-      class='footer-link py-1'
-      href='https://github.com/peladno'
-      target='_blank'
-      rel='noopener noreferrer'>{footer.github}</a
-    >
-    <a
-      class='footer-link py-1'
-      href='https://www.linkedin.com/in/javier-perez-u/'
-      target='_blank'
-      rel='noopener noreferrer'>{footer.linkedin}</a
-    >
-    <a
-      class='lang-en footer-link py-1'
-      href='/JavierPerez_Resume_EN.pdf'
-      target='_blank'
-      rel='noopener noreferrer'
-    >
-      <span>{footer.cv.en}</span>
-    </a>
-    <a
-      class='lang-ja footer-link py-1'
-      href='/JavierPerez_Resume_JA.pdf'
-      target='_blank'
-      rel='noopener noreferrer'
-    >
-      <span>{footer.cv.ja}</span>
-    </a>
+    {
+      links.map((link) => (
+        <a
+          class:list={[link.langClass, 'footer-link py-1']}
+          href={link.href}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          {link.label}
+        </a>
+      ))
+    }
   </div>
 </footer>
 
