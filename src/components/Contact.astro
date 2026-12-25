@@ -12,15 +12,11 @@ const { contact } = translations;
     <div class='hanko-large mb-12 shadow-sm'>
       <span class='text-base font-semibold'>{contact.hanko}</span>
     </div>
-    <h2
-      class='text-4xl md:text-5xl serif-thin mb-6 min-h-[3rem] md:min-h-[3.5rem] flex items-center justify-center text-[#2d2a2a] dark:text-[#f3eded]'
-    >
+    <h2 class='text-4xl md:text-5xl serif-thin mb-6 min-h-[3rem] md:min-h-[3.5rem] flex items-center justify-center text-[#2d2a2a] dark:text-[#f3eded]'>
       <span class='lang-en'>{contact.title.en}</span>
       <span class='lang-ja'>{contact.title.ja}</span>
     </h2>
-    <p
-      class='text-[#5a5252] dark:text-[#a89f9f] font-normal max-w-md mx-auto mb-16 leading-relaxed min-h-[3.5rem] flex items-center justify-center'
-    >
+    <p class='text-[#5a5252] dark:text-[#a89f9f] font-normal max-w-md mx-auto mb-16 leading-relaxed min-h-[3.5rem] flex items-center justify-center'>
       <span class='lang-en'>{contact.description.en}</span>
       <span class='lang-ja'>{contact.description.ja}</span>
     </p>
@@ -29,18 +25,13 @@ const { contact } = translations;
         class='group inline-flex flex-col items-center no-underline'
         href='mailto:j.perezurrutia@gmail.com'
       >
-        <span
-          class='text-2xl md:text-3xl font-light text-[#2d2a2a] dark:text-[#f3eded] group-hover:text-[#bf3a2b] dark:group-hover:text-[#e05343] transition-colors duration-500 tracking-tight'
-        >
-          j.perezurrutia@<span
-            class='font-medium group-hover:tracking-widest transition-all'
-            >gmail.com</span
-          >
+        <span class='text-2xl md:text-3xl font-light text-[#2d2a2a] dark:text-[#f3eded] group-hover:text-[#bf3a2b] dark:group-hover:text-[#e05343] transition-colors duration-500 tracking-tight'>
+          j.perezurrutia@
+          <span class='font-medium group-hover:tracking-widest transition-all'>
+            gmail.com
+          </span>
         </span>
-        <div
-          class='h-px w-24 bg-[#bf3a2b]/20 dark:bg-[#e05343]/30 group-hover:w-full transition-all duration-700 mt-4'
-        >
-        </div>
+        <div class='h-px w-24 bg-[#bf3a2b]/20 dark:bg-[#e05343]/30 group-hover:w-full transition-all duration-700 mt-4'></div>
       </a>
 
       <!-- Modular Contact Form -->
@@ -55,12 +46,13 @@ const { contact } = translations;
         >
           <span
             class='material-symbols-outlined text-2xl group-hover:scale-110 transition-transform'
-            >code</span
+            aria-hidden='true'
           >
-          <span
-            class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'
-            >{contact.github}</span
-          >
+            code
+          </span>
+          <span class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'>
+            {contact.github}
+          </span>
         </a>
         <a
           class='text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors flex flex-col items-center gap-2 group w-24'
@@ -70,12 +62,13 @@ const { contact } = translations;
         >
           <span
             class='material-symbols-outlined text-2xl group-hover:scale-110 transition-transform'
-            >groups</span
+            aria-hidden='true'
           >
-          <span
-            class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'
-            >{contact.linkedin}</span
-          >
+            groups
+          </span>
+          <span class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'>
+            {contact.linkedin}
+          </span>
         </a>
         <a
           class='lang-en text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors flex flex-col items-center gap-2 group w-24'
@@ -85,12 +78,13 @@ const { contact } = translations;
         >
           <span
             class='material-symbols-outlined text-2xl group-hover:scale-110 transition-transform'
-            >description</span
+            aria-hidden='true'
           >
-          <span
-            class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'
-            >{contact.cvPdf.en}</span
-          >
+            description
+          </span>
+          <span class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'>
+            {contact.cvPdf.en}
+          </span>
         </a>
         <a
           class='lang-ja text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors flex flex-col items-center gap-2 group w-24'
@@ -100,12 +94,13 @@ const { contact } = translations;
         >
           <span
             class='material-symbols-outlined text-2xl group-hover:scale-110 transition-transform'
-            >description</span
+            aria-hidden='true'
           >
-          <span
-            class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'
-            >{contact.cvPdf.ja}</span
-          >
+            description
+          </span>
+          <span class='text-[9px] uppercase tracking-[0.2em] font-medium text-center'>
+            {contact.cvPdf.ja}
+          </span>
         </a>
       </div>
     </div>
@@ -113,20 +108,15 @@ const { contact } = translations;
 </section>
 
 <!-- Aesthetic Elements -->
-<div class='mt-24 flex justify-center opacity-10 dark:opacity-20 py-12'>
+<div
+  class='mt-24 flex justify-center opacity-10 dark:opacity-20 py-12'
+  aria-hidden='true'
+>
   <div class='grid grid-cols-3 gap-8'>
-    <div
-      class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full'
-    >
-    </div>
-    <div
-      class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full flex items-center justify-center'
-    >
+    <div class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full'></div>
+    <div class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full flex items-center justify-center'>
       <div class='w-2 h-2 bg-[#bf3a2b] dark:bg-[#e05343] rounded-full'></div>
     </div>
-    <div
-      class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full'
-    >
-    </div>
+    <div class='w-16 h-16 border border-[#2d2a2a] dark:border-[#f3eded] rounded-full'></div>
   </div>
 </div>

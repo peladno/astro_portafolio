@@ -32,7 +32,7 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
       >
         <span class='lang-en'>{contact.form.nameLabel.en}</span>
         <span class='lang-ja'>{contact.form.nameLabel.ja}</span>
-        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5'>*</span>
+        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5' aria-hidden='true'>*</span>
       </label>
       <input
         type='text'
@@ -42,12 +42,15 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
         minlength='2'
         maxlength='80'
         autocomplete='name'
+        aria-invalid='false'
+        data-error='contact-name-error'
         placeholder={contact.form.namePlaceholder.en}
         data-placeholder-en={contact.form.namePlaceholder.en}
         data-placeholder-ja={contact.form.namePlaceholder.ja}
-        class='w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:outline-none focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300'
+        class='contact-field w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300'
       />
       <p
+        id='contact-name-error'
         class='name-error hidden mt-1 text-[11px] text-[#bf3a2b] dark:text-[#e05343]'
       >
       </p>
@@ -61,7 +64,7 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
       >
         <span class='lang-en'>{contact.form.emailLabel.en}</span>
         <span class='lang-ja'>{contact.form.emailLabel.ja}</span>
-        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5'>*</span>
+        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5' aria-hidden='true'>*</span>
       </label>
       <input
         type='email'
@@ -70,12 +73,15 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
         required
         maxlength='120'
         autocomplete='email'
+        aria-invalid='false'
+        data-error='contact-email-error'
         placeholder={contact.form.emailPlaceholder.en}
         data-placeholder-en={contact.form.emailPlaceholder.en}
         data-placeholder-ja={contact.form.emailPlaceholder.ja}
-        class='w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:outline-none focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300'
+        class='contact-field w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300'
       />
       <p
+        id='contact-email-error'
         class='email-error hidden mt-1 text-[11px] text-[#bf3a2b] dark:text-[#e05343]'
       >
       </p>
@@ -89,7 +95,7 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
       >
         <span class='lang-en'>{contact.form.messageLabel.en}</span>
         <span class='lang-ja'>{contact.form.messageLabel.ja}</span>
-        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5'>*</span>
+        <span class='text-[#bf3a2b] dark:text-[#e05343] ml-0.5' aria-hidden='true'>*</span>
       </label>
       <textarea
         id='contact-message'
@@ -98,13 +104,16 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
         rows='5'
         minlength='10'
         maxlength='2000'
+        aria-invalid='false'
+        data-error='contact-message-error'
         placeholder={contact.form.messagePlaceholder.en}
         data-placeholder-en={contact.form.messagePlaceholder.en}
         data-placeholder-ja={contact.form.messagePlaceholder.ja}
-        class='w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:outline-none focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300 resize-y'
+        class='contact-field w-full px-4 py-3 text-sm bg-transparent border border-[#8c8484]/30 dark:border-white/15 rounded-xs text-[#2d2a2a] dark:text-[#f3eded] placeholder-[#8c8484]/50 dark:placeholder-[#8c8484]/60 focus:border-[#bf3a2b] dark:focus:border-[#e05343] transition-colors duration-300 resize-y'
       ></textarea>
       <div class='flex justify-between items-center mt-1'>
         <p
+          id='contact-message-error'
           class='message-error hidden text-[11px] text-[#bf3a2b] dark:text-[#e05343]'
         >
         </p>
@@ -121,14 +130,21 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
         id='submit-btn'
         class='w-full cursor-pointer py-3.5 px-6 border border-[#bf3a2b] dark:border-[#e05343] bg-[#bf3a2b]/5 dark:bg-[#e05343]/10 hover:bg-[#bf3a2b] dark:hover:bg-[#e05343] text-[#bf3a2b] dark:text-[#e05343] hover:text-white dark:hover:text-white text-xs uppercase tracking-[0.25em] font-bold transition-all duration-300 flex items-center justify-center gap-2 group'
       >
-        <span class='btn-text'>
-          <span class='lang-en'>{contact.form.submit.en}</span>
-          <span class='lang-ja'>{contact.form.submit.ja}</span>
+        <span id='submit-idle' class='inline-flex items-center gap-2'>
+          <span class='btn-text'>
+            <span class='lang-en'>{contact.form.submit.en}</span>
+            <span class='lang-ja'>{contact.form.submit.ja}</span>
+          </span>
+          <span
+            class='material-symbols-outlined text-sm transition-transform group-hover:translate-x-1'
+            aria-hidden='true'
+          >
+            send
+          </span>
         </span>
-        <span
-          class='material-symbols-outlined text-sm transition-transform group-hover:translate-x-1'
-        >
-          send
+        <span id='submit-sending' class='hidden'>
+          <span class='lang-en'>{contact.form.sending.en}</span>
+          <span class='lang-ja'>{contact.form.sending.ja}</span>
         </span>
       </button>
     </div>
@@ -160,11 +176,101 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
   const submitBtn = document.getElementById(
     'submit-btn',
   ) as HTMLButtonElement | null;
+  const submitIdle = document.getElementById('submit-idle');
+  const submitSending = document.getElementById('submit-sending');
   const formStatus = document.getElementById('form-status');
 
-  const nameError = form?.querySelector('.name-error');
-  const emailError = form?.querySelector('.email-error');
-  const messageError = form?.querySelector('.message-error');
+  const nameError = document.getElementById('contact-name-error');
+  const emailError = document.getElementById('contact-email-error');
+  const messageError = document.getElementById('contact-message-error');
+
+  function setFieldError(
+    field: HTMLInputElement | HTMLTextAreaElement | null,
+    errorEl: HTMLElement | null,
+    message: string,
+  ) {
+    if (!field || !errorEl) return;
+    const errorId = field.dataset.error;
+    if (message) {
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+      field.setAttribute('aria-invalid', 'true');
+      if (errorId) field.setAttribute('aria-describedby', errorId);
+    } else {
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+      field.setAttribute('aria-invalid', 'false');
+      field.removeAttribute('aria-describedby');
+    }
+  }
+
+  function validateField(
+    field: HTMLInputElement | HTMLTextAreaElement | null,
+  ): boolean {
+    if (!field) return true;
+    const isJa = document.documentElement.lang === 'ja';
+    const val = sanitize(field.value);
+
+    if (field === nameInput) {
+      if (!val || val.length < 2) {
+        setFieldError(
+          nameInput,
+          nameError,
+          isJa
+            ? 'お名前を2文字以上でご入力ください。'
+            : 'Please enter a name with at least 2 characters.',
+        );
+        return false;
+      }
+      setFieldError(nameInput, nameError, '');
+      return true;
+    }
+
+    if (field === emailInput) {
+      if (!validateEmail(val)) {
+        setFieldError(
+          emailInput,
+          emailError,
+          isJa
+            ? '有効なメールアドレスをご入力ください。'
+            : 'Please enter a valid email address.',
+        );
+        return false;
+      }
+      setFieldError(emailInput, emailError, '');
+      return true;
+    }
+
+    if (field === messageInput) {
+      if (!val || val.length < 10) {
+        setFieldError(
+          messageInput,
+          messageError,
+          isJa
+            ? 'メッセージを10文字以上でご入力ください。'
+            : 'Please enter a message with at least 10 characters.',
+        );
+        return false;
+      }
+      setFieldError(messageInput, messageError, '');
+      return true;
+    }
+
+    return true;
+  }
+
+  [nameInput, emailInput, messageInput].forEach((field) => {
+    field?.addEventListener('blur', () => {
+      if (field.value.length > 0 || field.getAttribute('aria-invalid') === 'true') {
+        validateField(field);
+      }
+    });
+    field?.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') {
+        validateField(field);
+      }
+    });
+  });
 
   // Dynamic placeholder update on language change
   function updatePlaceholders() {
@@ -240,12 +346,9 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
     const isJa = document.documentElement.lang === 'ja';
 
     // Clear previous field errors
-    [nameError, emailError, messageError].forEach((el) => {
-      if (el) {
-        el.textContent = '';
-        el.classList.add('hidden');
-      }
-    });
+    setFieldError(nameInput, nameError, '');
+    setFieldError(emailInput, emailError, '');
+    setFieldError(messageInput, messageError, '');
 
     // Honeypot check (Silent discard if bot filled hidden input)
     const gotcha = (
@@ -263,7 +366,10 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
     }
 
     // Rate Limiting (prevent spamming submissions within 30s)
-    const lastSent = localStorage.getItem('last_contact_sent');
+    let lastSent: string | null = null;
+    try {
+      lastSent = localStorage.getItem('last_contact_sent');
+    } catch {}
     const now = Date.now();
     if (lastSent && now - parseInt(lastSent, 10) < 30000) {
       showStatus(
@@ -276,50 +382,31 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
     }
 
     // Validation
-    let valid = true;
+    const nameValid = validateField(nameInput);
+    const emailValid = validateField(emailInput);
+    const messageValid = validateField(messageInput);
+
+    if (!nameValid || !emailValid || !messageValid) {
+      const firstInvalid = !nameValid
+        ? nameInput
+        : !emailValid
+          ? emailInput
+          : messageInput;
+      firstInvalid?.focus();
+      return;
+    }
+
     const name = sanitize(nameInput?.value || '');
     const email = sanitize(emailInput?.value || '');
     const message = sanitize(messageInput?.value || '');
 
-    if (!name || name.length < 2) {
-      valid = false;
-      if (nameError) {
-        nameError.textContent = isJa
-          ? 'お名前を2文字以上でご入力ください。'
-          : 'Please enter a name with at least 2 characters.';
-        nameError.classList.remove('hidden');
-      }
-    }
-
-    if (!validateEmail(email)) {
-      valid = false;
-      if (emailError) {
-        emailError.textContent = isJa
-          ? '有効なメールアドレスをご入力ください。'
-          : 'Please enter a valid email address.';
-        emailError.classList.remove('hidden');
-      }
-    }
-
-    if (!message || message.length < 10) {
-      valid = false;
-      if (messageError) {
-        messageError.textContent = isJa
-          ? 'メッセージを10文字以上でご入力ください。'
-          : 'Please enter a message with at least 10 characters.';
-        messageError.classList.remove('hidden');
-      }
-    }
-
-    if (!valid) return;
-
     // Send payload safely
-    const originalBtnText = submitBtn?.innerHTML || '';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-      submitBtn.innerHTML = `<span>${isJa ? '送信中...' : 'Sending...'}</span>`;
     }
+    submitIdle?.classList.add('hidden');
+    submitSending?.classList.remove('hidden');
 
     try {
       const response = await fetch(form.action, {
@@ -336,7 +423,9 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
       });
 
       if (response.ok) {
-        localStorage.setItem('last_contact_sent', String(Date.now()));
+        try {
+          localStorage.setItem('last_contact_sent', String(Date.now()));
+        } catch {}
         showStatus(
           isJa
             ? 'メッセージを送信しました。折り返しご連絡いたします。'
@@ -359,8 +448,19 @@ const contactFormUrl = import.meta.env.PUBLIC_CONTACT_FORM_URL;
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-        submitBtn.innerHTML = originalBtnText;
       }
+      submitIdle?.classList.remove('hidden');
+      submitSending?.classList.add('hidden');
     }
   });
 </script>
+
+<style>
+  .contact-field:user-invalid {
+    border-color: #bf3a2b;
+  }
+
+  :global(.dark) .contact-field:user-invalid {
+    border-color: #e05343;
+  }
+</style>

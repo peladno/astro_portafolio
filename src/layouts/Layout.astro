@@ -13,6 +13,34 @@ const { title } = Astro.props;
   <head>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width' />
+    <meta name='color-scheme' content='light dark' />
+    <script is:inline>
+      (function () {
+        let savedLang = null;
+        let savedScheme = null;
+        try {
+          savedLang = localStorage.getItem('portfolio_lang');
+          savedScheme =
+            localStorage.getItem('color-scheme') ||
+            localStorage.getItem('portfolio_theme');
+        } catch {}
+
+        document.documentElement.lang =
+          savedLang === 'en' || savedLang === 'ja' ? savedLang : 'ja';
+
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const isValidScheme = savedScheme === 'dark' || savedScheme === 'light';
+        if (meta) {
+          meta.content = isValidScheme ? savedScheme : 'light dark';
+        }
+
+        const isDark =
+          savedScheme === 'dark' ||
+          (!isValidScheme &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
     <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
@@ -34,49 +62,32 @@ const { title } = Astro.props;
       content='Javier Pérez - Software Engineer & Full Stack Developer specializing in TypeScript, React, Node.js, and systems programming in C and Python.'
     />
     <meta name='twitter:image' content='/images/profile.webp' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
       href='https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap'
       rel='stylesheet'
     />
     <link
-      href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=account_tree,api,arrow_back,code,dark_mode,database,description,download,groups,integration_instructions,inventory_2,layers,light_mode,local_fire_department,open_in_new,palette,send,smartphone,storage,terminal,tune,view_kanban,view_quilt&display=swap'
       rel='stylesheet'
     />
-    <script is:inline>
-      (function () {
-        const savedLang = localStorage.getItem('portfolio_lang');
-        if (savedLang === 'ja' || savedLang === 'en') {
-          document.documentElement.lang = savedLang;
-        } else {
-          document.documentElement.lang = 'ja';
-        }
-
-        const savedTheme = localStorage.getItem('portfolio_theme');
-        if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
-    </script>
   </head>
-  <body
-    class='bg-[#f8f6f6] dark:bg-[#121111] text-[#2d2a2a] dark:text-[#f3eded] selection:bg-[#bf3a2b]/30 dark:selection:bg-[#e05343]/30 selection:text-white antialiased transition-colors duration-300'
-  >
+  <body class='bg-[#f8f6f6] dark:bg-[#121111] text-[#2d2a2a] dark:text-[#f3eded] selection:bg-[#bf3a2b]/30 dark:selection:bg-[#e05343]/30 selection:text-white antialiased transition-colors duration-300'>
+    <a href='#main-content' class='skip-link visually-hidden'>
+      <span class='lang-en'>Skip to main content</span>
+      <span class='lang-ja'>メインコンテンツへスキップ</span>
+    </a>
     <!-- Vertical Guide Line -->
-    <div
-      class='fixed left-8 md:left-16 top-0 bottom-0 w-px bg-[#bf3a2b]/20 dark:bg-[#e05343]/20 hidden md:block z-0 pointer-events-none'
-    >
-      <div
-        class='absolute top-0 left-0 w-full h-1/4 bg-[#bf3a2b] dark:bg-[#e05343]'
-      >
-      </div>
+    <div class='fixed left-8 md:left-16 top-0 bottom-0 w-px bg-[#bf3a2b]/20 dark:bg-[#e05343]/20 hidden md:block z-0 pointer-events-none'>
+      <div class='absolute top-0 left-0 w-full h-1/4 bg-[#bf3a2b] dark:bg-[#e05343]'></div>
     </div>
 
     <slot />
 
     <style is:global>
       :root {
+        color-scheme: light dark;
         --font-sans:
           'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont,
           'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif;
@@ -85,10 +96,58 @@ const { title } = Astro.props;
           'Hiragino Mincho ProN', serif;
       }
 
+      :root:has(> head > meta[name='color-scheme'][content='dark']) {
+        color-scheme: dark;
+      }
+
+      :root:has(> head > meta[name='color-scheme'][content='light']) {
+        color-scheme: light;
+      }
+
       html {
-        scroll-behavior: smooth;
         font-family: var(--font-sans);
         font-feature-settings: 'palt' 1;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      :where(a:any-link, button, input, textarea):focus-visible {
+        outline: 2px solid #bf3a2b;
+        outline-offset: 2px;
+      }
+
+      .dark :where(a:any-link, button, input, textarea):focus-visible {
+        outline-color: #e05343;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link:focus {
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 100;
+        padding: 0.5rem 1rem;
+        background: #bf3a2b;
+        color: #ffffff;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-radius: 2px;
       }
 
       body {

@@ -402,4 +402,24 @@ export const translations = {
     linkedin: 'LinkedIn',
     cv: { en: 'CV', ja: '履歴書' },
   },
+  notFound: {
+    seal: '不在',
+    code: '404',
+    label: {
+      en: 'Page Not Found',
+      ja: 'ページが見つかりません',
+    },
+    heading: {
+      en: 'This page does not exist.',
+      ja: 'お探しのページは存在しません。',
+    },
+    description: {
+      en: 'The route you are looking for may have been moved, deleted, or never existed.',
+      ja: 'URLが変更されたか、ページが削除された可能性があります。',
+    },
+    backHome: {
+      en: 'Return Home',
+      ja: 'ホームへ戻る',
+    },
+  },
 };

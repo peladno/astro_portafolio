@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { translations } from '../i18n/translations';
+
+const { notFound } = translations;
+---
+
+<Layout title='404 | Javier Pérez'>
+  <Navbar />
+  <main
+    id='main-content'
+    tabindex='-1'
+    class='relative min-h-[82vh] px-6 md:px-24 flex items-center justify-center z-10'
+  >
+    <section class='max-w-2xl w-full mx-auto pt-28 pb-16 text-left'>
+      <div class='mb-4 md:mb-6 opacity-90'>
+        <span class='hanko text-xs'>{notFound.seal}</span>
+      </div>
+
+      <h1
+        class='text-7xl sm:text-8xl md:text-9xl serif-thin leading-none mb-4 text-[#2d2a2a] dark:text-[#f3eded]'
+      >
+        {notFound.code}
+      </h1>
+
+      <div class='flex items-center space-x-3 sm:space-x-4 mt-4 md:mt-6'>
+        <div class='h-px w-8 sm:w-12 bg-[#bf3a2b] dark:bg-[#e05343]'></div>
+        <p
+          class='text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#bf3a2b] dark:text-[#e05343] font-medium'
+        >
+          <span class='lang-en'>{notFound.label.en}</span>
+          <span class='lang-ja'>{notFound.label.ja}</span>
+        </p>
+      </div>
+
+      <h2
+        class='mt-8 text-2xl sm:text-3xl serif-thin text-[#2d2a2a] dark:text-[#f3eded]'
+      >
+        <span class='lang-en'>{notFound.heading.en}</span>
+        <span class='lang-ja'>{notFound.heading.ja}</span>
+      </h2>
+
+      <p
+        class='mt-4 max-w-md text-sm sm:text-base text-[#5a5252] dark:text-[#a89f9f] leading-relaxed'
+      >
+        <span class='lang-en'>{notFound.description.en}</span>
+        <span class='lang-ja'>{notFound.description.ja}</span>
+      </p>
+
+      <div class='mt-10'>
+        <a
+          href='/'
+          class='inline-flex items-center gap-2.5 px-6 py-3 text-xs sm:text-sm tracking-[0.18em] uppercase font-medium border border-[#bf3a2b]/40 hover:border-[#bf3a2b] dark:border-[#e05343]/50 dark:hover:border-[#e05343] bg-white/80 hover:bg-[#bf3a2b] dark:bg-[#1c1a1a]/80 dark:hover:bg-[#e05343] text-[#2d2a2a] hover:text-white dark:text-[#f3eded] dark:hover:text-white rounded-sm transition-all duration-300 shadow-xs'
+        >
+          <span class='material-symbols-outlined text-[18px]' aria-hidden='true'
+            >arrow_back</span
+          >
+          <span class='lang-en'>{notFound.backHome.en}</span>
+          <span class='lang-ja'>{notFound.backHome.ja}</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

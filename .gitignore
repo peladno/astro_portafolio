@@ -14,4 +14,5 @@ coverage/
 
 # Private unblurred resume
 public/*_original.pdf
-
+.aider-desk
+.agents

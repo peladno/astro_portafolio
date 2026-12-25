@@ -3,103 +3,103 @@ import { translations } from '../i18n/translations';
 const { nav } = translations;
 ---
 
-<nav
-  class='fixed top-0 left-0 right-0 p-3 sm:p-4 md:p-6 z-50 bg-[#f8f6f6]/95 dark:bg-[#121111]/95 md:bg-transparent md:dark:bg-transparent backdrop-blur-md flex items-center justify-end gap-3 sm:gap-4 md:gap-6 border-b border-[#8c8484]/5 dark:border-white/5 md:border-b-0 transition-colors duration-300'
->
-  <ul
-    class='flex flex-wrap items-center justify-end gap-x-3.5 sm:gap-x-6 md:gap-x-8 gap-y-2 text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] uppercase font-medium text-[#5a5252] dark:text-[#a89f9f]'
+<header>
+  <nav
+    aria-label='Primary'
+    class='fixed top-0 left-0 right-0 p-3 sm:p-4 md:p-6 z-50 bg-[#f8f6f6]/95 dark:bg-[#121111]/95 md:bg-transparent md:dark:bg-transparent backdrop-blur-md flex items-center justify-end gap-3 sm:gap-4 md:gap-6 border-b border-[#8c8484]/5 dark:border-white/5 md:border-b-0 transition-colors duration-300'
   >
-    <li>
-      <a class='nav-link py-1' href='#home'>
-        <span class='lang-en'>{nav.home.en}</span>
-        <span class='lang-ja'>{nav.home.ja}</span>
-      </a>
-    </li>
-    <li>
-      <a class='nav-link py-1' href='#about'>
-        <span class='lang-en'>{nav.about.en}</span>
-        <span class='lang-ja'>{nav.about.ja}</span>
-      </a>
-    </li>
-    <li>
-      <a class='nav-link py-1' href='#skills'>
-        <span class='lang-en'>{nav.skills.en}</span>
-        <span class='lang-ja'>{nav.skills.ja}</span>
-      </a>
-    </li>
-    <li>
-      <a class='nav-link py-1' href='#projects'>
-        <span class='lang-en'>{nav.projects.en}</span>
-        <span class='lang-ja'>{nav.projects.ja}</span>
-      </a>
-    </li>
-    <li>
-      <a class='nav-link py-1' href='#experience'>
-        <span class='lang-en'>{nav.experience.en}</span>
-        <span class='lang-ja'>{nav.experience.ja}</span>
-      </a>
-    </li>
-    <li>
-      <a class='nav-link py-1' href='#contact'>
-        <span class='lang-en'>{nav.contact.en}</span>
-        <span class='lang-ja'>{nav.contact.ja}</span>
-      </a>
-    </li>
-  </ul>
+    <ul class='flex flex-wrap items-center justify-end gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-2 text-xs sm:text-[13px] md:text-sm tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] uppercase font-medium text-[#5a5252] dark:text-[#a89f9f]'>
+      <li>
+        <a class='nav-link py-1' href='/#home'>
+          <span class='lang-en'>{nav.home.en}</span>
+          <span class='lang-ja'>{nav.home.ja}</span>
+        </a>
+      </li>
+      <li>
+        <a class='nav-link py-1' href='/#about'>
+          <span class='lang-en'>{nav.about.en}</span>
+          <span class='lang-ja'>{nav.about.ja}</span>
+        </a>
+      </li>
+      <li>
+        <a class='nav-link py-1' href='/#skills'>
+          <span class='lang-en'>{nav.skills.en}</span>
+          <span class='lang-ja'>{nav.skills.ja}</span>
+        </a>
+      </li>
+      <li>
+        <a class='nav-link py-1' href='/#projects'>
+          <span class='lang-en'>{nav.projects.en}</span>
+          <span class='lang-ja'>{nav.projects.ja}</span>
+        </a>
+      </li>
+      <li>
+        <a class='nav-link py-1' href='/#experience'>
+          <span class='lang-en'>{nav.experience.en}</span>
+          <span class='lang-ja'>{nav.experience.ja}</span>
+        </a>
+      </li>
+      <li>
+        <a class='nav-link py-1' href='/#contact'>
+          <span class='lang-en'>{nav.contact.en}</span>
+          <span class='lang-ja'>{nav.contact.ja}</span>
+        </a>
+      </li>
+    </ul>
 
-  <!-- Theme Switcher Button -->
-  <button
-    id='theme-toggle'
-    type='button'
-    aria-label='Toggle theme / テーマ切替'
-    class='flex items-center justify-center w-14 h-7 text-[13px] border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#5a5252] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
-  >
-    <span
-      id='theme-icon-dark'
-      class='material-symbols-outlined text-[15px] hidden dark:inline-block text-[#e05343] dark:text-[#5a5252]'
-      >light_mode</span
+    <!-- Theme Switcher Button -->
+    <button
+      id='theme-toggle'
+      type='button'
+      aria-label='Toggle theme / テーマ切替'
+      class='flex items-center justify-center w-14 h-8 text-sm border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#5a5252] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
     >
-    <span
-      id='theme-icon-light'
-      class='material-symbols-outlined text-[15px] inline-block dark:hidden dark:text-[#e05343] text-[#5a5252]'
-      >dark_mode</span
-    >
-  </button>
+      <span
+        id='theme-icon-dark'
+        aria-hidden='true'
+        class='material-symbols-outlined text-[17px] hidden dark:inline-block text-[#e05343] dark:text-[#5a5252]'
+      >
+        light_mode
+      </span>
+      <span
+        id='theme-icon-light'
+        aria-hidden='true'
+        class='material-symbols-outlined text-[17px] inline-block dark:hidden dark:text-[#e05343] text-[#5a5252]'
+      >
+        dark_mode
+      </span>
+    </button>
 
-  <!-- Language Switcher Button -->
-  <button
-    id='lang-toggle'
-    type='button'
-    aria-label='Toggle language / 言語切替'
-    class='flex items-center gap-1.5 px-3 py-1 text-[10px] tracking-widest uppercase border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#2d2a2a] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
-  >
-    <span
-      id='lang-btn-en'
-      class='font-bold text-[#bf3a2b] dark:text-[#e05343] transition-colors'
-      >EN</span
+    <!-- Language Switcher Button -->
+    <button
+      id='lang-toggle'
+      type='button'
+      aria-label='Toggle language / 言語切替'
+      class='flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-widest uppercase border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#2d2a2a] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
     >
-    <span class='text-[#5a5252]/40 dark:text-[#a89f9f]/40'>|</span>
-    <span
-      id='lang-btn-ja'
-      class='text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors font-medium'
-      >日本語</span
-    >
-  </button>
-</nav>
+      <span
+        id='lang-btn-en'
+        class='font-bold text-[#bf3a2b] dark:text-[#e05343] transition-colors'
+      >
+        EN
+      </span>
+      <span class='text-[#5a5252]/40 dark:text-[#a89f9f]/40'>|</span>
+      <span
+        id='lang-btn-ja'
+        class='text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors font-medium'
+      >
+        日本語
+      </span>
+    </button>
+  </nav>
+</header>
 
-<div
-  class='fixed left-6 md:left-14 bottom-12 hidden md:flex flex-col items-center space-y-8 z-40'
->
-  <div
-    class='vertical-text text-[10px] tracking-widest text-[#5a5252] dark:text-[#a89f9f] uppercase min-h-55 flex items-center justify-center font-medium transition-colors duration-300'
-  >
+<div class='fixed left-6 md:left-14 bottom-12 hidden md:flex flex-col items-center space-y-8 z-40'>
+  <div class='vertical-text text-[10px] tracking-widest text-[#5a5252] dark:text-[#a89f9f] uppercase min-h-55 flex items-center justify-center font-medium transition-colors duration-300'>
     <span class='lang-en'>{nav.verticalText.en}</span>
     <span class='lang-ja'>{nav.verticalText.ja}</span>
   </div>
-  <div
-    class='w-px h-12 bg-[#5a5252]/30 dark:bg-[#a89f9f]/30 transition-colors duration-300'
-  >
-  </div>
+  <div class='w-px h-12 bg-[#5a5252]/30 dark:bg-[#a89f9f]/30 transition-colors duration-300'></div>
 </div>
 
 <script is:inline>
@@ -122,16 +122,61 @@ const { nav } = translations;
     }
   }
 
+  function applyColorScheme(stored) {
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const isValid = stored === 'dark' || stored === 'light';
+    if (meta) {
+      meta.content = isValid ? stored : 'light dark';
+    }
+    const systemDark = window.matchMedia(
+      '(prefers-color-scheme: dark)',
+    ).matches;
+    const isDark = isValid ? stored === 'dark' : systemDark;
+    document.documentElement.classList.toggle('dark', isDark);
+    const currentLang = document.documentElement.lang || 'ja';
+    updateLanguageButtonUI(currentLang);
+  }
+
   function initTheme() {
     const themeBtn = document.getElementById('theme-toggle');
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
-        const currentLang = document.documentElement.lang || 'en';
-        updateLanguageButtonUI(currentLang);
+        const currentlyDark =
+          document.documentElement.classList.contains('dark');
+        const target = currentlyDark ? 'light' : 'dark';
+        const systemScheme = mediaQuery.matches ? 'dark' : 'light';
+        const nextStored = target === systemScheme ? null : target;
+
+        try {
+          if (nextStored) {
+            localStorage.setItem('color-scheme', nextStored);
+          } else {
+            localStorage.removeItem('color-scheme');
+          }
+          localStorage.removeItem('portfolio_theme');
+        } catch {}
+
+        applyColorScheme(nextStored);
       });
     }
+
+    mediaQuery.addEventListener('change', () => {
+      let stored = null;
+      try {
+        stored = localStorage.getItem('color-scheme');
+      } catch {}
+      if (!stored) {
+        applyColorScheme(null);
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'color-scheme') {
+        applyColorScheme(e.newValue);
+      }
+    });
   }
 
   function initLanguage() {
