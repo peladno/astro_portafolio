@@ -1,50 +1,64 @@
 ---
 import { translations } from '../i18n/translations';
 const { nav } = translations;
+
+const isHome =
+  Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const prefix = isHome ? '' : '/';
+
+const navItems = [
+  { id: 'home', en: nav.home.en, ja: nav.home.ja },
+  { id: 'about', en: nav.about.en, ja: nav.about.ja },
+  { id: 'skills', en: nav.skills.en, ja: nav.skills.ja },
+  { id: 'projects', en: nav.projects.en, ja: nav.projects.ja },
+  { id: 'experience', en: nav.experience.en, ja: nav.experience.ja },
+  { id: 'contact', en: nav.contact.en, ja: nav.contact.ja },
+];
 ---
 
-<header>
+<header id='site-header' data-is-home={isHome ? 'true' : 'false'}>
   <nav
     aria-label='Primary'
     class='fixed top-0 left-0 right-0 p-3 sm:p-4 md:p-6 z-50 bg-[#f8f6f6]/95 dark:bg-[#121111]/95 md:bg-transparent md:dark:bg-transparent backdrop-blur-md flex items-center justify-end gap-3 sm:gap-4 md:gap-6 border-b border-[#8c8484]/5 dark:border-white/5 md:border-b-0 transition-colors duration-300'
   >
-    <ul class='flex flex-wrap items-center justify-end gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-2 text-xs sm:text-[13px] md:text-sm tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] uppercase font-medium text-[#5a5252] dark:text-[#a89f9f]'>
-      <li>
-        <a class='nav-link py-1' href='/#home'>
-          <span class='lang-en'>{nav.home.en}</span>
-          <span class='lang-ja'>{nav.home.ja}</span>
-        </a>
-      </li>
-      <li>
-        <a class='nav-link py-1' href='/#about'>
-          <span class='lang-en'>{nav.about.en}</span>
-          <span class='lang-ja'>{nav.about.ja}</span>
-        </a>
-      </li>
-      <li>
-        <a class='nav-link py-1' href='/#skills'>
-          <span class='lang-en'>{nav.skills.en}</span>
-          <span class='lang-ja'>{nav.skills.ja}</span>
-        </a>
-      </li>
-      <li>
-        <a class='nav-link py-1' href='/#projects'>
-          <span class='lang-en'>{nav.projects.en}</span>
-          <span class='lang-ja'>{nav.projects.ja}</span>
-        </a>
-      </li>
-      <li>
-        <a class='nav-link py-1' href='/#experience'>
-          <span class='lang-en'>{nav.experience.en}</span>
-          <span class='lang-ja'>{nav.experience.ja}</span>
-        </a>
-      </li>
-      <li>
-        <a class='nav-link py-1' href='/#contact'>
-          <span class='lang-en'>{nav.contact.en}</span>
-          <span class='lang-ja'>{nav.contact.ja}</span>
-        </a>
-      </li>
+    <ul
+      id='nav-list'
+      class='flex flex-wrap items-center justify-end gap-x-7 sm:gap-x-9 md:gap-x-11 gap-y-2 text-xs sm:text-[13px] md:text-sm tracking-[0.1em] sm:tracking-[0.14em] md:tracking-[0.16em] uppercase font-medium text-[#5a5252] dark:text-[#a89f9f]'
+    >
+      {navItems.map((item, idx) => {
+        const initiallyActive = isHome && idx === 0;
+        return (
+          <li>
+            <a
+              class:list={['nav-link py-1', initiallyActive && 'is-active']}
+              href={`${prefix}#${item.id}`}
+              data-section={item.id}
+              aria-current={initiallyActive ? 'location' : undefined}
+            >
+              <span
+                class:list={[
+                  'nav-bracket nav-bracket-open',
+                  !initiallyActive && 'hidden',
+                ]}
+                aria-hidden='true'
+              >
+                「
+              </span>
+              <span class='lang-en'>{item.en}</span>
+              <span class='lang-ja'>{item.ja}</span>
+              <span
+                class:list={[
+                  'nav-bracket nav-bracket-close',
+                  !initiallyActive && 'hidden',
+                ]}
+                aria-hidden='true'
+              >
+                」
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
 
     <!-- Theme Switcher Button -->
@@ -52,7 +66,7 @@ const { nav } = translations;
       id='theme-toggle'
       type='button'
       aria-label='Toggle theme / テーマ切替'
-      class='flex items-center justify-center w-14 h-8 text-sm border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#5a5252] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
+      class='flex items-center justify-center w-14 h-8 text-sm border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#5a5252] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none shrink-0'
     >
       <span
         id='theme-icon-dark'
@@ -75,7 +89,7 @@ const { nav } = translations;
       id='lang-toggle'
       type='button'
       aria-label='Toggle language / 言語切替'
-      class='flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-widest uppercase border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#2d2a2a] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none'
+      class='flex items-center gap-1.5 px-3 py-1.5 text-xs tracking-widest uppercase border border-[#bf3a2b]/30 hover:border-[#bf3a2b] dark:border-[#e05343]/40 dark:hover:border-[#e05343] bg-white/80 hover:bg-white dark:bg-[#1c1a1a]/80 dark:hover:bg-[#1c1a1a] text-[#2d2a2a] dark:text-[#f3eded] rounded-sm transition-all duration-300 shadow-xs cursor-pointer select-none shrink-0'
     >
       <span
         id='lang-btn-en'
@@ -83,7 +97,9 @@ const { nav } = translations;
       >
         EN
       </span>
-      <span class='text-[#5a5252]/40 dark:text-[#a89f9f]/40'>|</span>
+      <span class='text-[#5a5252]/40 dark:text-[#a89f9f]/40' aria-hidden='true'>
+        |
+      </span>
       <span
         id='lang-btn-ja'
         class='text-[#5a5252] dark:text-[#a89f9f] hover:text-[#bf3a2b] dark:hover:text-[#e05343] transition-colors font-medium'
@@ -188,15 +204,112 @@ const { nav } = translations;
       toggleBtn.addEventListener('click', () => {
         const activeLang = document.documentElement.lang === 'ja' ? 'en' : 'ja';
         document.documentElement.lang = activeLang;
-        localStorage.setItem('portfolio_lang', activeLang);
+        try {
+          localStorage.setItem('portfolio_lang', activeLang);
+        } catch {}
         updateLanguageButtonUI(activeLang);
       });
     }
   }
 
+  function initActiveNav() {
+    const header = document.getElementById('site-header');
+    if (!header || header.dataset.isHome !== 'true') return;
+
+    const links = Array.from(document.querySelectorAll('#nav-list a.nav-link'));
+    const sections = links
+      .map((link) => {
+        const id = link.getAttribute('data-section');
+        return id ? document.getElementById(id) : null;
+      })
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    let activeId = null;
+    let isClickScrolling = false;
+    let clickTimer = null;
+
+    function setActive(id) {
+      if (!id || id === activeId) return;
+      activeId = id;
+      links.forEach((link) => {
+        const isActive = link.getAttribute('data-section') === id;
+        link.classList.toggle('is-active', isActive);
+        link.querySelectorAll('.nav-bracket').forEach((bracket) => {
+          bracket.classList.toggle('hidden', !isActive);
+        });
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        const id = link.getAttribute('data-section');
+        if (!id) return;
+        isClickScrolling = true;
+        clearTimeout(clickTimer);
+        setActive(id);
+        clickTimer = setTimeout(() => {
+          isClickScrolling = false;
+        }, 800);
+      });
+    });
+
+    document.addEventListener(
+      'scrollend',
+      () => {
+        if (isClickScrolling) {
+          clearTimeout(clickTimer);
+          isClickScrolling = false;
+        }
+      },
+      { passive: true },
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isClickScrolling) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    const checkBounds = () => {
+      if (isClickScrolling) return;
+      if (window.scrollY < 80) {
+        setActive(sections[0].id);
+      } else if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActive(sections[sections.length - 1].id);
+      }
+    };
+
+    window.addEventListener('scroll', checkBounds, { passive: true });
+
+    const initialHash = window.location.hash.replace('#', '');
+    const initialId = sections.some((s) => s.id === initialHash)
+      ? initialHash
+      : sections[0].id;
+    setActive(initialId);
+  }
+
   function initNavbar() {
     initTheme();
     initLanguage();
+    initActiveNav();
   }
 
   // Initialize on page load and astro transitions
@@ -209,13 +322,16 @@ const { nav } = translations;
 
 <style>
   .nav-link {
+    position: relative;
     color: #5a5252;
     text-decoration: none;
     transition:
       color 0.2s ease,
       transform 0.2s ease;
     cursor: pointer;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
 
   :global(.dark) .nav-link {
@@ -224,13 +340,79 @@ const { nav } = translations;
 
   .nav-link:hover,
   .nav-link:focus,
-  .nav-link:active {
+  .nav-link:active,
+  .nav-link.is-active {
     color: #bf3a2b !important;
   }
 
   :global(.dark) .nav-link:hover,
   :global(.dark) .nav-link:focus,
-  :global(.dark) .nav-link:active {
+  :global(.dark) .nav-link:active,
+  :global(.dark) .nav-link.is-active {
     color: #e05343 !important;
+  }
+
+  .nav-link.is-active {
+    font-weight: 600;
+  }
+
+  .nav-bracket {
+    position: absolute;
+    top: 50%;
+    color: #bf3a2b;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .nav-bracket.hidden {
+    display: none;
+  }
+
+  .nav-bracket-open {
+    right: 100%;
+    margin-right: 0.45rem;
+    animation: bracketOpenIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .nav-bracket-close {
+    left: 100%;
+    margin-left: 0.35rem;
+    animation: bracketCloseIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(.dark) .nav-bracket {
+    color: #e05343;
+  }
+
+  @keyframes bracketOpenIn {
+    from {
+      opacity: 0;
+      transform: translate(5px, -50%) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, -50%) scale(1);
+    }
+  }
+
+  @keyframes bracketCloseIn {
+    from {
+      opacity: 0;
+      transform: translate(-5px, -50%) scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, -50%) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-bracket-open,
+    .nav-bracket-close {
+      animation: none;
+      transform: translateY(-50%);
+    }
   }
 </style>
