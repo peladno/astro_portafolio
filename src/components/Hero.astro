@@ -8,7 +8,7 @@ const { hero } = translations;
   id='home'
 >
   <!-- Text Column -->
-  <div class='w-full md:w-2/3 order-2 md:order-1 mt-3 sm:mt-4 md:mt-0'>
+  <div class='w-full md:w-7/12 order-2 md:order-1 mt-3 sm:mt-4 md:mt-0'>
     <div class='mb-3 md:mb-6 opacity-90'>
       <span class='hanko text-xs'>{hero.seal}</span>
     </div>
@@ -33,20 +33,20 @@ const { hero } = translations;
   </div>
 
   <!-- Profile Image Column (Shown at top on mobile with balanced spacing) -->
-  <div class='w-full md:w-1/3 order-1 md:order-2 flex justify-center md:justify-end mb-3 md:mb-0'>
+  <div class='w-full md:w-5/12 order-1 md:order-2 flex justify-center md:justify-end mb-6 sm:mb-8 md:mb-0 md:mt-4'>
     <div class='relative group'>
-      <div class='absolute -inset-3 md:-inset-4 border border-[#bf3a2b]/20 dark:border-[#e05343]/30 rounded-full transition-all group-hover:inset-0'></div>
-      <div class='w-36 h-36 sm:w-48 sm:h-48 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-[#f8f6f6] dark:border-[#1c1a1a] shadow-2xl grayscale-0 md:grayscale md:hover:grayscale-0 md:group-hover:grayscale-0 transition-all duration-700'>
+      <div class='absolute -inset-3 md:-inset-4 lg:-inset-5 border border-[#bf3a2b]/20 dark:border-[#e05343]/30 rounded-full transition-all group-hover:inset-0'></div>
+      <div class='w-52 h-52 sm:w-64 sm:h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-[#f8f6f6] dark:border-[#1c1a1a] shadow-2xl grayscale-0 md:grayscale md:hover:grayscale-0 md:group-hover:grayscale-0 transition-all duration-700'>
         <img
           alt={hero.portraitAlt.en}
           class='w-full h-full object-cover'
           src='/images/profile.webp'
-          width='288'
-          height='288'
+          width='384'
+          height='384'
           fetchpriority='high'
         />
       </div>
-      <div class='absolute bottom-1 -right-1 sm:bottom-2 sm:-right-2 md:bottom-4 md:-right-4 bg-[#bf3a2b] dark:bg-[#e05343] text-white text-[9px] sm:text-[10px] py-1 px-2.5 sm:py-1.5 sm:px-3 md:py-2 md:px-4 rounded-full tracking-widest uppercase font-medium shadow-sm min-w-17.5 sm:min-w-20 md:min-w-23.75 text-center flex items-center justify-center'>
+      <div class='absolute bottom-2 right-1 sm:bottom-3 sm:right-1 md:bottom-4 md:-right-2 lg:bottom-6 lg:right-0 bg-[#bf3a2b] dark:bg-[#e05343] text-white text-[10px] py-1.5 px-3 md:py-2 md:px-4 rounded-full tracking-widest uppercase font-medium shadow-sm min-w-20 md:min-w-23.75 text-center flex items-center justify-center'>
         <span class='lang-en'>{hero.available.en}</span>
         <span class='lang-ja'>{hero.available.ja}</span>
       </div>

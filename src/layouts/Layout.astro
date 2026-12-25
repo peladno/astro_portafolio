@@ -251,6 +251,34 @@ const { title } = Astro.props;
         );
         opacity: 0.35;
       }
+
+      /* Circular reveal View Transition for light/dark theme switching */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+
+      ::view-transition-old(root) {
+        z-index: 1;
+      }
+
+      ::view-transition-new(root) {
+        z-index: 9999;
+      }
+
+      html.theme-transitioning,
+      html.theme-transitioning * {
+        transition: none !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
     </style>
   </body>
 </html>
